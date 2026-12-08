@@ -1,0 +1,87 @@
+<header class="navbar">
+  <a href="#" class="logo">RutApp</a>
+  <ul class="nav-links">
+    <li><a href="#acceso">Acceso</a></li>
+    <li><a href="#rutas">Rutas</a></li>
+  </ul>
+</header>
+
+<section class="hero">
+  <h1>Tu ruta en tiempo real, sin complicaciones</h1>
+  <p>Consulta rutas, inicia sesión o regístrate para gestionar la información de transporte.</p>
+  <a href="#rutas" class="btn-primary">Consultar Rutas</a>
+  <a href="#acceso" class="btn-secondary">Acceso</a>
+</section>
+
+@if (mensaje) {
+  <p class="msg-ok">{{ mensaje }}</p>
+}
+@if (error) {
+  <p class="msg-error">{{ error }}</p>
+}
+
+<section id="acceso" class="seccion">
+  <div class="titulo-seccion">
+    <h2>Acceso a RutApp</h2>
+  </div>
+
+  <div class="contenedor-dos-columnas">
+    <div class="columna">
+      <form (ngSubmit)="registrar()">
+        <h3>Registro</h3>
+        <div class="campo">
+          <label>Nombre</label>
+          <input type="text" [(ngModel)]="registroData.nombre" name="regNombre" placeholder="Tu nombre" required />
+        </div>
+        <div class="campo">
+          <label>Correo</label>
+          <input type="email" [(ngModel)]="registroData.email" name="regEmail" placeholder="correo@ejemplo.com" required />
+        </div>
+        <div class="campo">
+          <label>Contraseña</label>
+          <input type="password" [(ngModel)]="registroData.password" name="regPassword" placeholder="Contraseña" required />
+        </div>
+        <button type="submit" class="btn-enviar">Registrarse</button>
+      </form>
+    </div>
+
+    <div class="columna">
+      <form (ngSubmit)="iniciarSesion()">
+        <h3>Iniciar sesión</h3>
+        <div class="campo">
+          <label>Correo</label>
+          <input type="email" [(ngModel)]="loginData.email" name="loginEmail" placeholder="correo@ejemplo.com" required />
+        </div>
+        <div class="campo">
+          <label>Contraseña</label>
+          <input type="password" [(ngModel)]="loginData.password" name="loginPassword" placeholder="Contraseña" required />
+        </div>
+        <button type="submit" class="btn-enviar">Entrar</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="rutas" class="seccion">
+  <div class="titulo-seccion">
+    <h2>Rutas disponibles</h2>
+    <button type="button" class="btn-primary" (click)="cargarRutas()">Actualizar rutas</button>
+  </div>
+
+  <div class="grid-tarjetas">
+    @for (ruta of rutas; track ruta._id || $index) {
+      <article class="card">
+        <h3>{{ ruta.nombre || ruta.titulo || 'Ruta' }}</h3>
+        <p>{{ ruta.descripcion || 'Sin descripción' }}</p>
+      </article>
+    } @empty {
+      <p>No hay rutas para mostrar todavía.</p>
+    }
+  </div>
+</section>
+
+<footer>
+  <p>RutApp — Proyecto MEAN Stack</p>
+</footer>
+
+<router-outlet />
